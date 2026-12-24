@@ -20,6 +20,7 @@ PORT = int(os.environ.get("PORT", "8787"))
 SESSION_DAYS = 30
 MAX_BODY = 3_000_000  # fotos em data URL, com limite
 RISKY = re.compile(r"(pix|senha|c[oó]digo de verifica|foto [ií]ntima|manda dinheiro|empresta|segredo nosso|n[aã]o conta pra ningu)", re.I)
+APK_URL = "https://github.com/SanttoSky2/amor21/raw/main/amor-21-web.apk"
 INTERESTS = ["Música","Dança","Futebol","Filmes","Igreja","Praia","Cozinhar","Desenhar","Jogos","Passear","Animais","Capoeira"]
 
 def now(): return datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -121,6 +122,9 @@ class H(BaseHTTPRequestHandler):
     def do_GET(self):
         p=urlparse(self.path); path=p.path
         try:
+            if path in ("/download","/baixar","/amor-21.apk","/download/amor-21.apk"):
+                self.send_response(302); self.send_header("Location",APK_URL)
+                self.send_header("Cache-Control","no-store"); self.end_headers(); return
             if path.startswith("/api/"): return self.api_get(path, parse_qs(p.query))
             files={"/":"index.html","/app":"app.html","/admin":"admin.html","/privacidade":"privacidade.html","/privacidade.html":"privacidade.html","/termos":"termos.html","/termos.html":"termos.html"}
             if path in files: return self.serve(STATIC/files[path])
@@ -140,7 +144,7 @@ class H(BaseHTTPRequestHandler):
     def api_get(self, path, q):
         with db() as c:
             if path=="/api/health":
-                return self.send_json({"ok":True,"app":"Amor 21","version":"web-3.0","features":["match","chat","camera-efeitos","localizacao-distancia","acessibilidade","responsavel","moderacao"],"users":c.execute("SELECT COUNT(*) FROM users").fetchone()[0]})
+                return self.send_json({"ok":True,"app":"Amor 21","version":"web-3.1","features":["match","chat","camera-efeitos","localizacao-distancia","acessibilidade","responsavel","moderacao","download-apk"],"users":c.execute("SELECT COUNT(*) FROM users").fetchone()[0]})
             if path.startswith("/api/admin/"):
                 if not self.admin_ok(): return self.send_json({"error":"Token de moderação inválido ou não configurado"},403)
                 if path=="/api/admin/queue":
