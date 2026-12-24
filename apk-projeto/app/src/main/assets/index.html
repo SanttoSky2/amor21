@@ -1,0 +1,349 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Amor 21 beta — app</title><meta name="theme-color" content="#123a7a">
+<style>
+:root{--azul:#123a7a;--azul2:#1b5fc1;--amarelo:#ffd23f;--coral:#ff5a76;--verde:#12a150;--fundo:#eef4ff;--card:#fff;--texto:#14213d;--muted:#5b6b8c;--fonte:18px}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(160deg,#dbe9ff,#fff4d6);color:var(--texto);font-size:var(--fonte);min-height:100dvh}
+body.grande{--fonte:22px}body.contraste{--fundo:#fff;--texto:#000;--muted:#222;--card:#fff}
+.app{max-width:520px;margin:0 auto;min-height:100dvh;background:var(--fundo);display:flex;flex-direction:column;box-shadow:0 0 40px #123a7a22}
+header{position:sticky;top:0;z-index:5;background:var(--azul);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px}
+header h1{font-size:23px;margin:0}header small{opacity:.85;display:block}
+.logo{width:46px;height:46px;border-radius:14px;background:#fff;display:grid;place-items:center;font-size:23px}
+main{flex:1;padding:16px;padding-bottom:104px}.tela{display:none}.tela.ativa{display:block}
+h2{font-size:29px;margin:6px 0 10px;line-height:1.15}p{line-height:1.5}.muted{color:var(--muted)}
+.card{background:var(--card);border-radius:24px;padding:18px;box-shadow:0 8px 24px #123a7a14;margin:14px 0}
+.hero{width:100%;border-radius:24px;display:block}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:60px;border:0;border-radius:18px;padding:13px 16px;font-size:19px;font-weight:800;cursor:pointer;margin:9px 0;text-decoration:none}
+.btn:active{transform:scale(.98)}.primario{background:var(--coral);color:#fff}.azulb{background:var(--azul2);color:#fff}
+.verde{background:var(--verde);color:#fff}.claro{background:#fff;color:var(--azul);border:2px solid #cfddf5}
+.amarelo{background:var(--amarelo);color:#14213d}.perigo{background:#fff;color:#c81e3a;border:2px solid #ffc2cd}
+.linha{display:flex;gap:10px}.linha .btn{flex:1}
+label{font-weight:800;display:block;margin:15px 0 6px}
+input,select,textarea{width:100%;min-height:56px;border:2px solid #cfddf5;border-radius:16px;padding:12px 14px;font-size:18px;background:#fff;color:var(--texto)}
+textarea{min-height:80px}.aviso{background:#fff7d6;border:2px solid var(--amarelo);border-radius:18px;padding:14px;margin:12px 0;line-height:1.45}
+.ok{background:#e6f7ec;border-color:#8fe0ae}.erro{background:#ffe6eb;border-color:#ff8fa3}
+.chips{display:flex;flex-wrap:wrap;gap:9px}.chip{border:2px solid #cfddf5;background:#fff;border-radius:999px;padding:11px 15px;font-size:17px;font-weight:700;cursor:pointer}
+.chip.sel{background:var(--amarelo);border-color:var(--amarelo)}
+.perfil{background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 14px 34px #123a7a22}
+.foto{height:340px;background:linear-gradient(150deg,var(--azul2),var(--coral));display:grid;place-items:center;color:#fff;font-size:120px;position:relative}
+.foto img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.selo{position:absolute;top:14px;left:14px;background:#ffffffee;color:var(--azul);font-weight:900;border-radius:999px;padding:8px 14px;font-size:16px;z-index:2}
+.dist{position:absolute;bottom:14px;right:14px;background:#0009;color:#fff;border-radius:999px;padding:6px 14px;font-weight:800;font-size:16px;z-index:2}
+.info{padding:18px}.tags{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.tag{background:#eef4ff;border-radius:999px;padding:8px 13px;font-weight:700;font-size:16px}.tag.comum{background:var(--amarelo)}
+.acoes{display:flex;gap:10px}.acoes .btn{min-height:74px;font-size:19px}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);background:#fff;border-top:2px solid #e3ecfb;display:flex;z-index:6}
+nav button{flex:1;border:0;background:none;padding:10px 2px 12px;font-size:14px;font-weight:800;color:var(--muted);cursor:pointer}
+nav button span{display:block;font-size:24px}nav button.ativo{color:var(--coral)}
+.msg{max-width:82%;padding:12px 15px;border-radius:20px;margin:8px 0;line-height:1.4;background:#fff;box-shadow:0 4px 14px #123a7a12}
+.msg.minha{margin-left:auto;background:#ffe0e7}.msg small{display:block;color:var(--muted)}
+.picto{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.picto button{min-height:96px;border:2px solid #cfddf5;background:#fff;border-radius:20px;font-size:17px;font-weight:800;cursor:pointer}
+.picto button span{display:block;font-size:40px}
+.match-item{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:#fff;border:0;border-radius:22px;padding:14px;margin:10px 0;cursor:pointer;box-shadow:0 8px 24px #123a7a12;font-size:18px}
+.avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(150deg,var(--azul2),var(--coral));display:grid;place-items:center;font-size:32px;color:#fff;overflow:hidden;flex:none}
+.avatar img{width:100%;height:100%;object-fit:cover}
+video{width:100%;border-radius:22px;background:#000}.mini{font-size:15px}
+.fotos{display:flex;gap:10px;flex-wrap:wrap}.fotos img{width:96px;height:96px;object-fit:cover;border-radius:16px}
+</style></head><body><div class="app">
+<header><div class="logo">❤️</div><div><h1>Amor 21</h1><small>amizade e amor, no seu ritmo</small></div>
+<button class="btn amarelo" style="width:auto;min-height:48px;margin-left:auto" onclick="ouvirTela()">🔊 Ouvir</button>
+<button class="btn claro" style="width:auto;min-height:48px" onclick="pararVoz()">⏹️</button></header>
+<main id="main">
+<div id="alerta"></div>
+
+<section class="tela" id="t-auth">
+<img class="hero" src="arte-amor21.webp" alt="Amor 21: adultos felizes teclando, fita azul e amarela">
+<div class="card"><h2>Entrar</h2>
+<label>E-mail</label><input id="login-email" type="email" autocomplete="email">
+<label>Senha</label><input id="login-senha" type="password" autocomplete="current-password">
+<button class="btn primario" onclick="entrar()">Entrar ❤️</button>
+<button class="btn claro" onclick="mostrar('t-cadastro')">Ainda não tenho conta</button>
+<p class="muted mini">Começo fechado: só entra com convite, maior de 18 anos, com autorização do responsável e conferência da moderação.</p>
+<div class="aviso"><b>Beta fechado 💛</b><br>Teste rápido: <b>ana@demo.amor21</b> ou <b>pedro@demo.amor21</b>, senha <b>demo1234</b>. Convites de teste: AMOR21-DEMO01 / AMOR21-DEMO02.</div>
+<label>Servidor do Amor 21 (web)</label><input id="servidor" placeholder="https://amor21.onrender.com">
+<button class="btn claro" onclick="salvarServidor()">Salvar e testar servidor</button>
+<p class="muted mini">O Amor 21 já vem ligado na web (HTTPS). Não precisa de computador nem do mesmo Wi-Fi.</p></div>
+</section>
+
+<section class="tela" id="t-cadastro"><div class="card"><h2>Criar conta</h2>
+<label>Código de convite</label><input id="c-convite" placeholder="AMOR21-XXXXXX">
+<label>Seu nome</label><input id="c-nome">
+<label>Data de nascimento (18+)</label><input id="c-nasc" type="date">
+<label>E-mail</label><input id="c-email" type="email">
+<label>Senha (8 ou mais)</label><input id="c-senha" type="password">
+<label>Cidade</label><input id="c-cidade" value="João Pessoa">
+<label>Você é</label><select id="c-genero"><option value="">Prefiro não dizer</option><option>mulher</option><option>homem</option></select>
+<label>Procura</label><select id="c-procura"><option>amizade e amor</option><option>amizade</option><option>namoro</option></select>
+<label>Conte de você</label><textarea id="c-bio" placeholder="Eu gosto de..."></textarea>
+<label>Seus gostos</label><div class="chips" id="c-gostos"></div>
+<div class="aviso"><b>Autorização do responsável.</b> Pai, mãe ou responsável autoriza e vira contato de segurança. Não lê suas conversas e não escolhe namorado(a). Você escolhe.</div>
+<label>Nome do responsável</label><input id="c-resp-nome">
+<label>WhatsApp ou e-mail do responsável</label><input id="c-resp-contato">
+<label style="font-weight:600"><input type="checkbox" id="c-consent" style="width:auto;min-height:auto"> Aceito as regras e a <a href="privacidade.html" target="_blank">privacidade</a>. Sei que estar aqui mostra que tenho síndrome de Down.</label>
+<button class="btn primario" onclick="cadastrar()">Criar minha conta</button>
+<button class="btn claro" onclick="mostrar('t-auth')">Já tenho conta</button></div></section>
+
+<section class="tela" id="t-espera"><div class="card"><h2 id="espera-titulo">Quase lá 💛</h2>
+<p id="espera-texto"></p>
+<div id="espera-codigo"><label>Código que o responsável recebeu</label><input id="g-codigo" inputmode="numeric" placeholder="6 números">
+<button class="btn verde" onclick="confirmarResponsavel()">Responsável autorizou ✓</button></div>
+<button class="btn azulb" onclick="carregarEu(true)">Já liberou? Conferir</button>
+<button class="btn claro" onclick="mostrar('t-perfil')">Arrumar meu perfil enquanto espero</button></div></section>
+
+<section class="tela" id="t-descobrir"><h2>Conhecer pessoas</h2><div id="cartao"></div>
+<div class="linha"><button class="btn claro" onclick="desfazer()">↩️ Desfazer</button>
+<button class="btn claro" onclick="mostrar('t-filtros')">🎚️ Filtros</button></div></section>
+
+<section class="tela" id="t-filtros"><div class="card"><h2>Filtros</h2>
+<label>Idade mínima</label><input id="f-min" type="number" min="18" max="99">
+<label>Idade máxima</label><input id="f-max" type="number" min="18" max="99">
+<label>Distância máxima (km)</label><input id="f-km" type="number" min="1" max="500">
+<label>Quero ver</label><select id="f-quem"><option value="">Todo mundo</option><option>mulher</option><option>homem</option></select>
+<button class="btn primario" onclick="salvarFiltros()">Salvar e ver pessoas</button></div></section>
+
+<section class="tela" id="t-matches"><h2>Meus matches 💛</h2><p class="muted">Só conversa quem os dois quiseram se conhecer.</p><div id="lista-matches"></div></section>
+
+<section class="tela" id="t-chat"><button class="btn claro" onclick="abrirMatches()">← Voltar</button>
+<h2 id="chat-nome">Conversa</h2><div id="chat-msgs"></div><div id="chat-encontro"></div>
+<div class="chips" id="frases-rapidas"></div>
+<label>Mensagem</label><textarea id="chat-texto" placeholder="Escreva aqui..."></textarea>
+<div class="linha"><button class="btn azulb" onclick="falarEscrever()">🎤 Falar</button>
+<button class="btn primario" onclick="enviarMsg()">Enviar 💌</button></div>
+<button class="btn amarelo" onclick="mostrar('t-falar')">📣 Falar tocando nos desenhos</button>
+<div class="card"><h3>Encontro seguro</h3>
+<label>Lugar público</label><input id="e-lugar" placeholder="Ex.: praça, shopping, igreja">
+<div class="linha"><div style="flex:1"><label>Dia</label><input id="e-dia" type="date"></div>
+<div style="flex:1"><label>Hora</label><input id="e-hora" type="time"></div></div>
+<button class="btn verde" onclick="proporEncontro()">Convidar para encontro</button>
+<p class="muted mini">Lugar público, dia e hora combinados, avise pessoa de confiança. Você pode dizer não.</p></div>
+<div class="linha"><button class="btn perigo" onclick="bloquearAtual()">🚫 Bloquear</button>
+<button class="btn perigo" onclick="denunciarAtual()">⚠️ Denunciar</button></div></section>
+
+<section class="tela" id="t-falar"><h2>📣 Falar tocando</h2><p class="muted">Toque num desenho. O app fala por você.</p>
+<div class="aviso" id="frase-montada">Sua frase aparece aqui.</div><div class="picto" id="pictos"></div>
+<div class="linha"><button class="btn azulb" onclick="falar(frase)">🔊 Ouvir frase</button>
+<button class="btn claro" onclick="frase='';atualizarFrase()">Apagar</button></div>
+<button class="btn primario" onclick="enviarFrase()">Enviar na conversa 💌</button></section>
+
+<section class="tela" id="t-camera"><h2>📸 Câmera com efeitos</h2>
+<video id="video" autoplay playsinline muted></video><canvas id="canvas" style="display:none"></canvas>
+<div class="chips" id="efeitos"></div>
+<button class="btn primario" onclick="abrirCamera()">Abrir câmera</button>
+<button class="btn verde" onclick="tirarFoto()">Tirar foto ✨</button>
+<label>Ou escolha foto do aparelho</label><input type="file" accept="image/*" onchange="fotoArquivo(event)">
+<img id="foto-previa" style="width:100%;border-radius:22px;display:none">
+<button class="btn azulb" onclick="usarFotoPerfil()">Usar no meu perfil</button>
+<p class="muted mini">Câmera só abre no seu toque. Nada é gravado. Foto só do rosto, com roupa. Nunca foto íntima.</p></section>
+
+<section class="tela" id="t-perfil"><div class="card"><h2>Meu perfil</h2><div class="fotos" id="p-fotos"></div>
+<button class="btn amarelo" onclick="mostrar('t-camera')">📸 Foto com efeitos</button>
+<label>Nome</label><input id="p-nome"><label>Cidade</label><input id="p-cidade">
+<label>Você é</label><select id="p-genero"><option value="">Prefiro não dizer</option><option>mulher</option><option>homem</option></select>
+<label>Procura</label><select id="p-procura"><option>amizade e amor</option><option>amizade</option><option>namoro</option></select>
+<label>Conte de você</label><textarea id="p-bio"></textarea>
+<label>Seus gostos</label><div class="chips" id="p-gostos"></div>
+<button class="btn claro" onclick="pegarLocal()">📍 Usar minha localização (só distância)</button>
+<button class="btn primario" onclick="salvarPerfil()">Salvar perfil</button></div></section>
+
+<section class="tela" id="t-eu"><div class="card"><h2>Eu e acessibilidade</h2><p id="eu-info"></p>
+<label style="font-weight:600"><input type="checkbox" id="a-grande" style="width:auto;min-height:auto"> Letras maiores</label>
+<label style="font-weight:600"><input type="checkbox" id="a-contraste" style="width:auto;min-height:auto"> Alto contraste</label>
+<label style="font-weight:600"><input type="checkbox" id="a-voz" style="width:auto;min-height:auto"> Voz devagar</label>
+<label style="font-weight:600"><input type="checkbox" id="a-mostrar" style="width:auto;min-height:auto"> Mostrar meu perfil</label>
+<label style="font-weight:600"><input type="checkbox" id="a-notif" style="width:auto;min-height:auto"> Avisos de match e mensagem</label>
+<button class="btn primario" onclick="salvarEu()">Salvar</button>
+<button class="btn azulb" onclick="mostrar('t-ajuda')">🆘 Ajuda e segurança</button>
+<button class="btn claro" onclick="sair()">Sair</button>
+<button class="btn perigo" onclick="apagarConta()">Apagar minha conta</button></div></section>
+
+<section class="tela" id="t-ajuda"><div class="card"><h2>Ajuda 🆘</h2>
+<p>🚫 Nunca mande Pix, dinheiro, senha ou foto íntima.</p><p>🤫 Ninguém pode pedir segredo.</p>
+<p>📍 Encontro só em lugar público, avisando pessoa de confiança.</p><p>💛 Você pode dizer <b>não</b> sempre.</p>
+<p>Emergência: <b>190</b> · Mulher: <b>180</b> · Direitos humanos: <b>100</b></p>
+<button class="btn primario" onclick="falar('Você está seguro. Nunca mande dinheiro, senha ou foto íntima. Você pode dizer não sempre.')">🔊 Ouvir ajuda</button></div></section>
+</main>
+<nav id="nav" style="display:none">
+<button data-t="t-descobrir" onclick="abrirDescobrir()"><span>💛</span>Conhecer</button>
+<button data-t="t-matches" onclick="abrirMatches()"><span>💌</span>Matches</button>
+<button data-t="t-falar" onclick="mostrar('t-falar')"><span>📣</span>Falar</button>
+<button data-t="t-perfil" onclick="mostrar('t-perfil')"><span>🙂</span>Perfil</button>
+<button data-t="t-eu" onclick="mostrar('t-eu')"><span>⚙️</span>Eu</button></nav>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const WEB=(location.protocol.startsWith('http')?location.origin:'https://amor21.onrender.com'); let _srv=localStorage.getItem('amor21_server')||''; if(!_srv||/192\.168\.|localhost|127\.0\.0\.1/.test(_srv)){_srv=WEB;localStorage.setItem('amor21_server',WEB);} let API_BASE=_srv.replace(/\/$/,'');
+let token=localStorage.getItem('amor21_token')||'', eu=null, cartas=[], matchAtual=null, pessoaAtual=null, frase='', fotoNova='', efeito='coracao', stream=null, lat=null, lon=null;
+const GOSTOS=["Música","Dança","Futebol","Filmes","Igreja","Praia","Cozinhar","Desenhar","Jogos","Passear","Animais","Capoeira"];
+let gostosCadastro=new Set(), gostosPerfil=new Set();
+function alerta(msg,tipo=''){ $('alerta').innerHTML=msg?`<div class="aviso ${tipo}">${msg}</div>`:''; if(msg)window.scrollTo(0,0); }
+function mostrar(id){ document.querySelectorAll('.tela').forEach(t=>t.classList.toggle('ativa',t.id===id));
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('ativo',b.dataset.t===id)); }
+async function api(path,method='GET',data=null){
+ let r; try{ r=await fetch(API_BASE+path,{method,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},
+  body:data?JSON.stringify(data):null}); }catch(e){ throw new Error('Não achei o servidor do Amor 21 na web. Confira sua internet e tente de novo em alguns segundos.'); }
+ const j=await r.json().catch(()=>({}));
+ if(!r.ok) throw new Error(j.error||'Algo não deu certo'); return j; }
+function chips(el,set){ el.innerHTML=GOSTOS.map(g=>`<button type="button" class="chip ${set.has(g)?'sel':''}" onclick="toggleGosto('${g}','${el.id}')">${g}</button>`).join(''); }
+function toggleGosto(g,id){ const set=id==='c-gostos'?gostosCadastro:gostosPerfil; set.has(g)?set.delete(g):set.add(g); chips($(id),set); }
+chips($('c-gostos'),gostosCadastro);
+async function cadastrar(){ try{ const j=await api('/api/register','POST',{invite:$('c-convite').value,name:$('c-nome').value,
+ birthdate:$('c-nasc').value,email:$('c-email').value,password:$('c-senha').value,city:$('c-cidade').value,
+ gender:$('c-genero').value,seeking:$('c-procura').value,bio:$('c-bio').value,interests:[...gostosCadastro],
+ guardian_name:$('c-resp-nome').value,guardian_contact:$('c-resp-contato').value,consent:$('c-consent').checked});
+ alerta(j.message,'ok'); $('login-email').value=$('c-email').value; mostrar('t-auth');
+ }catch(e){ alerta(e.message,'erro'); } }
+async function entrar(){ try{ const j=await api('/api/login','POST',{email:$('login-email').value,password:$('login-senha').value});
+ token=j.token; localStorage.setItem('amor21_token',token); eu=j.user; depoisEntrar(); }catch(e){ alerta(e.message,'erro'); } }
+async function carregarEu(avisar){ try{ eu=(await api('/api/me')).user; depoisEntrar(); if(avisar)alerta('Conferi seu cadastro.','ok'); }
+ catch(e){ mostrar('t-auth'); } }
+function depoisEntrar(){ $('nav').style.display='flex'; preencherPerfil(); aplicarA11y();
+ if(eu.status!=='approved'){ mostrar('t-espera');
+  $('espera-texto').textContent = eu.status==='pending_guardian'
+   ? 'Sua conta foi criada. Pai, mãe ou responsável vai receber um código da equipe. Quando autorizar, digite o código aqui.'
+   : eu.status==='pending_moderation' ? 'Responsável autorizou! Agora a moderação confere seu perfil com carinho. Logo você conhece pessoas.'
+   : 'Seu perfil está pausado. Fale com a moderação.';
+  $('espera-codigo').style.display = eu.status==='pending_guardian' ? 'block':'none'; return; }
+ abrirDescobrir(); }
+async function confirmarResponsavel(){ try{ const j=await api('/api/guardian/confirm','POST',{code:$('g-codigo').value});
+ alerta(j.message,'ok'); carregarEu(); }catch(e){ alerta(e.message,'erro'); } }
+function preencherPerfil(){ if(!eu)return; $('p-nome').value=eu.name; $('p-cidade').value=eu.city; $('p-genero').value=eu.gender||'';
+ $('p-procura').value=eu.seeking; $('p-bio').value=eu.bio; gostosPerfil=new Set(eu.interests); chips($('p-gostos'),gostosPerfil);
+ $('p-fotos').innerHTML=(eu.photos||[]).map(f=>`<img src="${f}">`).join('')||'<p class="muted">Sem foto ainda.</p>';
+ $('f-min').value=eu.pref_min_age; $('f-max').value=eu.pref_max_age; $('f-km').value=eu.pref_max_km; $('f-quem').value=eu.pref_seeking||'';
+ const a=eu.a11y||{}; $('a-grande').checked=!!a.grande; $('a-contraste').checked=!!a.contraste; $('a-voz').checked=a.vozDevagar!==false;
+ $('a-mostrar').checked=!!eu.show_me; $('a-notif').checked=!!eu.notifications;
+ $('eu-info').textContent=`${eu.name}, ${eu.age} anos · ${eu.city} · responsável: ${eu.guardian_name} (contato de segurança, não lê conversas)`; }
+function aplicarA11y(){ const a=(eu&&eu.a11y)||{}; document.body.classList.toggle('grande',!!a.grande);
+ document.body.classList.toggle('contraste',!!a.contraste); }
+async function abrirDescobrir(){ mostrar('t-descobrir'); try{ const j=await api('/api/discover'); cartas=j.cards; desenharCarta(); }
+ catch(e){ alerta(e.message,'erro'); } }
+function desenharCarta(){ const c=cartas[0]; pessoaAtual=c||null;
+ if(!c){ $('cartao').innerHTML='<div class="card"><h2>Por hoje é isso 💛</h2><p>Volte depois. Novas pessoas entram com conferência da moderação.</p></div>'; return; }
+ const foto=c.photos&&c.photos[0]?`<img src="${c.photos[0]}">`:'🙂';
+ $('cartao').innerHTML=`<div class="perfil"><div class="foto">${foto}<div class="selo">${c.verified?'✓ Conferido':'💛 Amor 21'}</div>
+ ${c.distance_km!==null&&c.distance_km!==undefined?`<div class="dist">📍 ${c.distance_km} km</div>`:''}</div>
+ <div class="info"><h2>${c.name}, ${c.age}</h2><p class="muted">${c.city}/${c.uf} · procura ${c.seeking}</p><p>${c.bio||''}</p>
+ <div class="tags">${c.interests.map(i=>`<span class="tag ${c.common.includes(i)?'comum':''}">${i}${c.common.includes(i)?' 💛':''}</span>`).join('')}</div>
+ ${c.common.length?`<p><b>Vocês gostam de:</b> ${c.common.join(', ')}</p>`:''}</div></div>
+ <div class="acoes"><button class="btn claro" onclick="swipe('pass')">✋ Agora não</button>
+ <button class="btn amarelo" onclick="swipe('super')">⭐ Super</button>
+ <button class="btn primario" onclick="swipe('like')">💛 Quero conhecer</button></div>
+ <div class="linha"><button class="btn perigo" onclick="denunciarCarta()">⚠️ Denunciar</button>
+ <button class="btn perigo" onclick="bloquearCarta()">🚫 Bloquear</button></div>`; }
+async function swipe(kind){ if(!pessoaAtual)return; try{ const j=await api('/api/swipe','POST',{user_id:pessoaAtual.id,kind});
+ cartas.shift(); desenharCarta();
+ if(j.matched){ alerta(`🎉 <b>Match!</b> ${j.message}`,'ok'); falar('Match! Vocês dois quiseram se conhecer.'); }
+ }catch(e){ alerta(e.message,'erro'); } }
+async function desfazer(){ try{ const j=await api('/api/swipe/undo','POST',{}); alerta(j.message,'ok'); abrirDescobrir(); }
+ catch(e){ alerta(e.message,'erro'); } }
+async function salvarFiltros(){ try{ eu=(await api('/api/settings','POST',{pref_min_age:+$('f-min').value,pref_max_age:+$('f-max').value,
+ pref_max_km:+$('f-km').value,pref_seeking:$('f-quem').value,show_me:$('a-mostrar').checked,notifications:$('a-notif').checked,a11y:eu.a11y})).user;
+ alerta('Filtros salvos.','ok'); abrirDescobrir(); }catch(e){ alerta(e.message,'erro'); } }
+async function abrirMatches(){ mostrar('t-matches'); try{ const j=await api('/api/matches');
+ $('lista-matches').innerHTML=j.matches.length?j.matches.map(m=>`<button class="match-item" onclick="abrirChat(${m.match_id},'${m.user.name.replace(/'/g,'')}')">
+ <span class="avatar">${m.user.photos[0]?`<img src="${m.user.photos[0]}">`:'🙂'}</span>
+ <span><b>${m.user.name}, ${m.user.age}</b><br><small class="muted">${m.last?m.last.body:'Digam oi! 💛'}</small></span></button>`).join('')
+ :'<div class="card"><p>Ainda sem match. Vá em Conhecer e toque 💛 em quem você quiser conhecer.</p></div>';
+ }catch(e){ alerta(e.message,'erro'); } }
+let chatTimer=null;
+async function abrirChat(mid,nome){ matchAtual=mid; clearInterval(chatTimer); chatTimer=setInterval(()=>{ if(document.querySelector('#t-chat.ativa'))carregarChat(); },5000); $('chat-nome').textContent='Conversa com '+nome; mostrar('t-chat'); carregarChat(); }
+async function carregarChat(){ try{ const j=await api(`/api/matches/${matchAtual}/messages`);
+ $('chat-msgs').innerHTML=j.messages.map(m=>`<div class="msg ${m.from_id===eu.id?'minha':''}">${m.body}
+ ${m.held?'<small>⏳ com a moderação</small>':''}<button class="chip" onclick="falar(\`${m.body.replace(/`/g,'')}\`)">🔊</button></div>`).join('')
+ ||'<p class="muted">Digam oi! Toque numa frase rápida.</p>';
+ $('chat-encontro').innerHTML=j.meetup?`<div class="aviso ${j.meetup.status==='accepted'?'ok':''}">📍 Encontro: ${j.meetup.place} · ${j.meetup.day} ${j.meetup.hour} · ${j.meetup.status==='accepted'?'combinado ✓':'esperando aceite'}
+ ${j.meetup.status!=='accepted'?'<button class="btn verde" onclick="aceitarEncontro()">Aceitar encontro</button>':''}</div>`:'';
+ }catch(e){ alerta(e.message,'erro'); } }
+const FRASES=['Oi! 💛','Tudo bem?','Sim','Não','Não entendi','Mais devagar, por favor','Preciso de ajuda','Gostei de você','Vamos conversar?'];
+$('frases-rapidas').innerHTML=FRASES.map(f=>`<button class="chip" onclick="enviarTexto('${f}')">${f}</button>`).join('');
+async function enviarTexto(t){ if(!matchAtual){ alerta('Primeiro dê match com alguém em Conhecer.','erro'); return; }
+ try{ const j=await api(`/api/matches/${matchAtual}/messages`,'POST',{body:t}); if(j.warning)alerta(j.warning,'erro'); carregarChat(); }
+ catch(e){ alerta(e.message,'erro'); } }
+function enviarMsg(){ const t=$('chat-texto').value.trim(); if(t){ enviarTexto(t); $('chat-texto').value=''; } }
+async function proporEncontro(){ try{ const j=await api(`/api/matches/${matchAtual}/meetup`,'POST',
+ {place:$('e-lugar').value,day:$('e-dia').value,hour:$('e-hora').value}); alerta(j.message,'ok'); carregarChat(); }
+ catch(e){ alerta(e.message,'erro'); } }
+async function aceitarEncontro(){ const j=await api(`/api/matches/${matchAtual}/meetup`,'POST',{action:'accept'});
+ alerta(j.message,'ok'); carregarChat(); }
+async function bloquearAtual(){ /* bloqueia pela lista de matches */ const j=await api('/api/matches');
+ const m=j.matches.find(x=>x.match_id===matchAtual); if(m){ await api('/api/block','POST',{user_id:m.user.id});
+ alerta('Pessoa bloqueada. Ela não fala mais com você.','ok'); abrirMatches(); } }
+async function denunciarAtual(){ const j=await api('/api/matches'); const m=j.matches.find(x=>x.match_id===matchAtual);
+ if(m){ const r=prompt('O que aconteceu? (ex.: pediu dinheiro, foto íntima, xingou)'); if(r!==null){
+ await api('/api/report','POST',{user_id:m.user.id,reason:r}); alerta('Denúncia enviada para a moderação.','ok'); } } }
+async function bloquearCarta(){ await api('/api/block','POST',{user_id:pessoaAtual.id}); cartas.shift(); desenharCarta(); alerta('Bloqueado.','ok'); }
+async function denunciarCarta(){ const r=prompt('O que aconteceu?'); if(r!==null){
+ await api('/api/report','POST',{user_id:pessoaAtual.id,reason:r}); cartas.shift(); desenharCarta(); alerta('Denúncia enviada.','ok'); } }
+// Acessibilidade: voz que lê e fala pela pessoa
+function falar(texto){ if(!texto)return; const rate=(!eu||!eu.a11y||eu.a11y.vozDevagar!==false)?0.82:1;
+ if(window.Amor21Native&&Amor21Native.speak){ Amor21Native.speak(texto,rate,1,1); return; }
+ if(!window.speechSynthesis)return; speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(texto); u.lang='pt-BR'; u.rate=rate; speechSynthesis.speak(u); }
+function pararVoz(){ if(window.Amor21Native&&Amor21Native.stopSpeak)Amor21Native.stopSpeak();
+ if(window.speechSynthesis)speechSynthesis.cancel(); }
+function ouvirTela(){ const t=document.querySelector('.tela.ativa'); if(t)falar(t.innerText.slice(0,900)); }
+const PICTOS=[['👋','Oi'],['💛','Gostei'],['😊','Estou feliz'],['😢','Estou triste'],['✅','Sim'],['✋','Não'],
+['❓','Não entendi'],['🐢','Mais devagar'],['🆘','Preciso de ajuda'],['☕','Quero café'],['🎵','Quero música'],
+['🚶','Quero passear'],['📸','Quero foto'],['🏠','Quero ir pra casa'],['🙏','Obrigado'],['💬','Vamos conversar?']];
+$('pictos').innerHTML=PICTOS.map(p=>`<button onclick="tocarPicto('${p[1]}')"><span>${p[0]}</span>${p[1]}</button>`).join('');
+function tocarPicto(t){ frase=frase?frase+' '+t:t; atualizarFrase(); falar(t); }
+function atualizarFrase(){ $('frase-montada').textContent=frase||'Sua frase aparece aqui.'; }
+function enviarFrase(){ if(!frase)return; if(matchAtual){ enviarTexto(frase); mostrar('t-chat'); } else alerta('Primeiro dê match em Conhecer.','erro'); }
+window.__amor21SRResult=t=>{ $('chat-texto').value=t; alerta('Ouvi: '+t,'ok'); };
+window.__amor21SRError=()=>alerta('Não consegui ouvir. Permita o microfone ou use os desenhos em Falar.','erro');
+function falarEscrever(){ if(window.Amor21Native&&Amor21Native.startRecognition){ Amor21Native.startRecognition(); return; }
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){ alerta('Este aparelho não escreve pela voz. Use os desenhos em Falar.','erro'); return; }
+ const r=new SR(); r.lang='pt-BR'; r.onresult=e=>{ $('chat-texto').value=e.results[0][0].transcript; }; r.start(); }
+// Câmera com efeitos
+const EFEITOS=[['coracao','❤️ Coração 21'],['fita','💙💛 Fita'],['brilho','✨ Brilho'],['colorido','🌈 Colorido'],
+['pb','⚫ Preto e branco'],['oculos','😎 Óculos'],['chapeu','🎩 Chapéu']];
+$('efeitos').innerHTML=EFEITOS.map(e=>`<button class="chip" onclick="efeito='${e[0]}';alerta('Efeito: ${e[1]}','ok')">${e[1]}</button>`).join('');
+async function abrirCamera(){ try{ stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});
+ $('video').srcObject=stream; }catch(e){ alerta('Câmera não abriu. Permita a câmera ou escolha foto do aparelho.','erro'); } }
+function desenharEfeito(ctx,w,h){ ctx.font=`${w/6}px serif`; ctx.textAlign='center';
+ if(efeito==='coracao')ctx.fillText('❤️21',w/2,h-30); if(efeito==='fita')ctx.fillText('💙💛',w/2,70);
+ if(efeito==='brilho')ctx.fillText('✨ ✨ ✨',w/2,70); if(efeito==='oculos')ctx.fillText('😎',w/2,h/2);
+ if(efeito==='chapeu')ctx.fillText('🎩',w/2,h/3); }
+function filtro(){ return efeito==='pb'?'grayscale(1)':efeito==='colorido'?'saturate(2) hue-rotate(25deg)':'none'; }
+function tirarFoto(){ const v=$('video'),c=$('canvas'); if(!v.videoWidth){ alerta('Abra a câmera primeiro.','erro'); return; }
+ c.width=720;c.height=900;const ctx=c.getContext('2d');ctx.filter=filtro();
+ const s=Math.max(c.width/v.videoWidth,c.height/v.videoHeight);
+ ctx.drawImage(v,(c.width-v.videoWidth*s)/2,(c.height-v.videoHeight*s)/2,v.videoWidth*s,v.videoHeight*s);
+ ctx.filter='none';desenharEfeito(ctx,c.width,c.height); fotoNova=c.toDataURL('image/jpeg',0.82);
+ $('foto-previa').src=fotoNova;$('foto-previa').style.display='block';
+ if(stream)stream.getTracks().forEach(t=>t.stop()); }
+function fotoArquivo(ev){ const f=ev.target.files[0]; if(!f)return; const img=new Image();
+ img.onload=()=>{ const c=$('canvas');c.width=720;c.height=900;const ctx=c.getContext('2d');ctx.filter=filtro();
+ const s=Math.max(c.width/img.width,c.height/img.height);
+ ctx.drawImage(img,(c.width-img.width*s)/2,(c.height-img.height*s)/2,img.width*s,img.height*s);
+ ctx.filter='none';desenharEfeito(ctx,c.width,c.height);fotoNova=c.toDataURL('image/jpeg',0.82);
+ $('foto-previa').src=fotoNova;$('foto-previa').style.display='block'; };
+ img.src=URL.createObjectURL(f); }
+async function usarFotoPerfil(){ if(!fotoNova){ alerta('Tire ou escolha uma foto primeiro.','erro'); return; }
+ const fotos=[fotoNova,...(eu.photos||[])].slice(0,6);
+ try{ eu=(await api('/api/profile','POST',{name:eu.name,city:eu.city,gender:eu.gender,seeking:eu.seeking,
+ bio:eu.bio,interests:eu.interests,photos:fotos})).user; preencherPerfil(); alerta('Foto no perfil! 💛','ok'); mostrar('t-perfil'); }
+ catch(e){ alerta(e.message,'erro'); } }
+function pegarLocal(){ navigator.geolocation?.getCurrentPosition(p=>{ lat=Math.round(p.coords.latitude*100)/100; lon=Math.round(p.coords.longitude*100)/100;
+ alerta('Localização pegada (arredondada). Toque em Salvar perfil. Só mostramos a distância, nunca seu endereço.','ok'); },
+ ()=>alerta('Não deu para pegar localização. Sem problema.','erro')); }
+async function salvarPerfil(){ try{ eu=(await api('/api/profile','POST',{name:$('p-nome').value,city:$('p-cidade').value,
+ gender:$('p-genero').value,seeking:$('p-procura').value,bio:$('p-bio').value,interests:[...gostosPerfil],
+ photos:eu.photos,lat:lat??undefined,lon:lon??undefined})).user; preencherPerfil(); alerta('Perfil salvo!','ok'); }
+ catch(e){ alerta(e.message,'erro'); } }
+async function salvarEu(){ try{ eu=(await api('/api/settings','POST',{pref_min_age:eu.pref_min_age,pref_max_age:eu.pref_max_age,
+ pref_max_km:eu.pref_max_km,pref_seeking:eu.pref_seeking,show_me:$('a-mostrar').checked,notifications:$('a-notif').checked,
+ a11y:{grande:$('a-grande').checked,contraste:$('a-contraste').checked,vozDevagar:$('a-voz').checked}})).user;
+ aplicarA11y(); alerta('Salvo do seu jeito.','ok'); }catch(e){ alerta(e.message,'erro'); } }
+async function sair(){ try{await api('/api/logout','POST',{});}catch(e){}
+ token='';eu=null;localStorage.removeItem('amor21_token');$('nav').style.display='none';mostrar('t-auth'); }
+async function apagarConta(){ const s=prompt('Para apagar sua conta, digite sua senha:'); if(!s)return;
+ try{ const j=await api('/api/delete-me','POST',{password:s}); alerta(j.message,'ok'); sair(); }
+ catch(e){ alerta(e.message,'erro'); } }
+function salvarServidor(){ let v=$('servidor').value.trim().replace(/\/$/,'');
+ if(v&&!/^https?:\/\//.test(v))v='https://'+v; API_BASE=v; localStorage.setItem('amor21_server',v);
+ api('/api/health').then(j=>alerta('Servidor achado! Amor 21 '+j.version+' 💛','ok')).catch(e=>alerta(e.message,'erro')); }
+$('servidor').value=API_BASE;
+if(token)carregarEu(); else mostrar('t-auth');
+</script></body></html>

@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: amor21
+    runtime: python
+    plan: free
+    rootDir: plataforma
+    buildCommand: "echo Amor 21 - sem dependencias, so Python padrao"
+    startCommand: "python3 server.py"
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      - key: AMOR21_SEED_DEMO
+        value: "1"
+      - key: AMOR21_ADMIN_TOKEN
+        generateValue: true

@@ -1,0 +1,36 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amor 21 — Moderação</title><style>body{margin:0;font-family:system-ui,sans-serif;background:linear-gradient(160deg,#dbe9ff,#fff4d6);color:#14213d}
+.wrap{max-width:860px;margin:0 auto;padding:28px 18px 60px}.card{background:#fff;border-radius:24px;padding:24px;margin:16px 0;box-shadow:0 8px 24px #123a7a14}
+h1{font-size:44px;margin:8px 0}h2{font-size:28px}p,li{font-size:19px;line-height:1.55}
+.btn{display:inline-block;background:#ff5a76;color:#fff;font-weight:800;font-size:20px;padding:16px 26px;border-radius:18px;text-decoration:none;margin:8px 8px 8px 0}
+.btn.alt{background:#1b5fc1}img.hero{width:100%;border-radius:24px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+input,textarea{width:100%;min-height:52px;border:2px solid #cfddf5;border-radius:14px;padding:10px;font-size:17px;margin:6px 0 12px}
+button{background:#123a7a;color:#fff;border:0;border-radius:14px;padding:13px 20px;font-weight:800;font-size:17px;cursor:pointer;margin:4px}
+pre{white-space:pre-wrap;background:#eef4ff;border-radius:14px;padding:14px}</style></head><body><div class="wrap">
+<h1>🛡️ Moderação Amor 21</h1><div class="card">
+<label>Token de moderação</label><input id="tok" type="password" placeholder="AMOR21_ADMIN_TOKEN">
+<button onclick="carregar()">Abrir fila</button><button onclick="convite()">Gerar convite</button>
+<p id="msg"></p></div><div id="fila"></div></div>
+<script>
+const $=id=>document.getElementById(id);
+async function api(p,m='GET',d=null){const r=await fetch(p,{method:m,headers:{'Content-Type':'application/json','X-Admin-Token':$('tok').value},body:d?JSON.stringify(d):null});
+const j=await r.json();if(!r.ok)throw new Error(j.error);return j;}
+async function convite(){try{const j=await api('/api/admin/invite','POST',{note:'convite manual'});$('msg').textContent='Convite: '+j.code;carregar();}catch(e){$('msg').textContent=e.message;}}
+async function acao(p,d){await api(p,'POST',d);carregar();}
+async function carregar(){try{const j=await api('/api/admin/queue');
+$('fila').innerHTML=
+'<div class="card"><h2>⏳ Cadastros esperando ('+j.users.length+')</h2>'+j.users.map(u=>
+`<p><b>${u.name}</b>, ${u.age} · ${u.city} · ${u.email}<br>Responsável: ${u.guardian_name} (${u.guardian_contact}) · autorizado: ${u.guardian_ok?'sim':'não'} · status: ${u.status}<br>
+<button onclick="acao('/api/admin/user-status',{user_id:${u.id},status:'approved'})">✅ Aprovar</button>
+<button onclick="acao('/api/admin/user-status',{user_id:${u.id},status:'paused'})">⏸️ Pausar</button>
+<button onclick="acao('/api/admin/user-status',{user_id:${u.id},status:'banned'})">🚫 Encerrar</button></p>`).join('')+'</div>'+
+'<div class="card"><h2>📨 Enviar ao responsável ('+j.outbox.length+')</h2>'+j.outbox.map(o=>
+`<p>Para: <b>${o.destination}</b></p><pre>${o.body}</pre><button onclick="acao('/api/admin/outbox-sent',{id:${o.id}})">Marcar enviado</button>`).join('')+'</div>'+
+'<div class="card"><h2>⚠️ Denúncias ('+j.reports.length+')</h2>'+j.reports.map(r=>
+`<p>Usuário ${r.reporter_id} denunciou ${r.reported_id}: ${r.reason} ${r.detail}
+<button onclick="acao('/api/admin/report-close',{id:${r.id}})">Fechar</button></p>`).join('')+'</div>'+
+'<div class="card"><h2>⏳ Mensagens seguradas ('+j.held.length+')</h2>'+j.held.map(m=>
+`<p>De ${m.from_id}: “${m.body}” <button onclick="acao('/api/admin/message-release',{id:${m.id}})">Liberar</button></p>`).join('')+'</div>'+
+'<div class="card"><h2>🎟️ Convites</h2>'+j.invites.map(i=>`<p>${i.code} ${i.used_by?'· usado por '+i.used_by:'· livre'}</p>`).join('')+'</div>';
+}catch(e){$('msg').textContent=e.message;}}
+</script></body></html>
